@@ -51,7 +51,7 @@
                 <div class="form-grid">
                     <div>
                         <label for="roll">Roll No</label>
-                        <input type="text" id="roll" placeholder="e.g., 101" required>
+                        <input type="text" id="roll" placeholder="e.g., 106" required>
                     </div>
                     <div>
                         <label for="name">Student Name</label>
@@ -94,10 +94,21 @@
     </div>
 
     <script>
-        // Set today's date as default
         document.getElementById('date').valueAsDate = new Date();
 
-        let records = JSON.parse(localStorage.getItem('attendanceRecords')) || [];
+        const defaultAttendance = [
+            { roll: '101', name: 'Aarav Patil', date: '2026-12-17', status: 'Present' },
+            { roll: '102', name: 'Sneha Deshmukh', date: '2026-12-17', status: 'Present' },
+            { roll: '103', name: 'Rohan Kulkarni', date: '2026-12-17', status: 'Absent' },
+            { roll: '104', name: 'Priya Joshi', date: '2026-12-17', status: 'Present' },
+            { roll: '105', name: 'Aditya Shinde', date: '2026-12-17', status: 'Present' }
+        ];
+
+        let records = JSON.parse(localStorage.getItem('attendanceRecords'));
+        if (!records || records.length === 0) {
+            records = defaultAttendance;
+            localStorage.setItem('attendanceRecords', JSON.stringify(records));
+        }
 
         function renderTable() {
             const tbody = document.getElementById('attendanceTableBody');
