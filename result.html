@@ -144,4 +144,116 @@
           <td>${idx + 1}</td>
           <td><strong>${s.name}</strong></td>
           <td>${s.roll}</td>
-          <td><input type="number" min="0" max="100
+          <td><input type="number" min="0" max="100" value="${s.s1}"
+              onchange="updateMark('${s.roll}', 's1', this.value)"></td>
+          <td><input type="number" min="0" max="100" value="${s.s2}"
+              onchange="updateMark('${s.roll}', 's2', this.value)"></td>
+          <td><input type="number" min="0" max="100" value="${s.s3}"
+              onchange="updateMark('${s.roll}', 's3', this.value)"></td>
+          <td><strong>${total}</strong></td>
+          <td>${percent}%</td>
+          <td><span class="grade ${gradeClass(grade)}">${grade}</span></td>
+        </tr>
+      `;
+    });
+
+    updateStats();
+  }
+
+  // Live-update when teacher changes any mark
+  function updateMark(roll, field, value) {
+    const student = resultData.find(s => s.roll === roll);
+    if (student) {
+      let v = Number(value);
+      if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(100, v));
+      student[field] = v;
+    }
+  }
+
+  function saveMarks() {
+    // Re-read all inputs and persist
+    const rows = document.querySelectorAll('#resultBody tr');
+    rows.forEach((row, i) => {
+      const inputs = row.querySelectorAll('input');
+      if (inputs.length === 3) {
+        resultData[i].s1 = Math.max(0, Math.min(100, Number(inputs[0].value) || 0));
+        resultData[i].s2 = Math.max(0, Math.min(100, Number(inputs[1].value) || 0));
+        resultData[i].s3 = Math.max(0, Math.min(100, Number(inputs[2].value) || 0));
+      }
+    });
+    renderResults(filteredResults());
+    alert('Marks saved successfully.');
+  }
+
+  function updateStats() {
+    const passed = resultData.filter(s => getGrade(Math.round((s.s1+s.s2+s.s3)/3)) !== 'F').length;
+    const failed = resultData.length - passed;
+    const avg = Math.round(resultData.reduce((a, s) => a + (s.s1+s.s2+s.s3)/3, 0) / resultData.length);
+    document.getElementById('passedCount').innerText = passed;
+    document.getElementById('failedCount').innerText = failed;
+    document.getElementById('avgPercent').innerText  = avg + '%';
+  }
+
+  function filteredResults() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const filter = document.getElementById('filterSelect').value;
+    return resultData.filter(s => {
+      const matchSearch = s.name.toLowerCase().includes(search) || s.roll.toLowerCase().includes(search);
+      const percent = Math.round((s.s1 + s.s2 + s.s3) / 3);
+      const grade = getGrade(percent);
+      let matchFilter = true;
+      if (filter === 'A') matchFilter = grade === 'A';
+      if (filter === 'B') matchFilter = grade === 'B';
+      if (filter === 'C') matchFilter = grade === 'C';
+      if (filter === 'F') matchFilter = grade === 'F';
+      return matchSearch && matchFilter;
+    });
+  }
+
+  // ---- CSV DOWNLOAD ----
+  function downloadResultCSV() {
+    // Sync latest values from inputs first
+    const rows = document.querySelectorAll('#resultBody tr');
+    rows.forEach((row, i) => {
+      const inputs = row.querySelectorAll('input');
+      if (inputs.length === 3) {
+        resultData[i].s1 = Math.max(0, Math.min(100, Number(inputs[0].value) || 0));
+        resultData[i].s2 = Math.max(0, Math.min(100, Number(inputs[1].value) || 0));
+        resultData[i].s3 = Math.max(0, Math.min(100, Number(inputs[2].value) || 0));
+      }
+    });
+
+    const csvRows = [
+      ['Roll', 'Name', 'Subject 1', 'Subject 2', 'Subject 3', 'Total', 'Percentage', 'Grade']
+    ];
+    resultData.forEach(s => {
+      const total = s.s1 + s.s2 + s.s3;
+      const percent = Math.round(total / 3);
+      csvRows.push([
+        s.roll, s.name, s.s1, s.s2, s.s3, total, percent + '%', getGrade(percent)
+      ]);
+    });
+
+    const csvContent = csvRows
+      .map(r => r.map(f => `"${String(f).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = 'result_' + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('searchInput').addEventListener('input', () => renderResults(filteredResults()));
+  document.getElementById('filterSelect').addEventListener('change', () => renderResults(filteredResults()));
+
+  renderResults(resultData);
+</script>
+</body>
+</html>
