@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance & Result System</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; line-height: 1.6; }
+        nav { background-color: #1e293b; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        nav .logo { font-size: 1.25rem; font-weight: bold; }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav ul li a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        nav ul li a:hover, nav ul li a.active { color: #ffffff; }
+        .container { max-width: 1000px; margin: 2.5rem auto; padding: 0 1.5rem; }
+        .hero { background: #fff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; margin-bottom: 2rem; }
+        .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #0f172a; }
+        .hero p { color: #64748b; margin-bottom: 1.5rem; }
+        .btn-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 0.7rem 1.4rem; border-radius: 6px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
+        .btn-primary { background-color: #2563eb; color: #fff; }
+        .btn-primary:hover { background-color: #1d4ed8; }
+        .btn-secondary { background-color: #0f766e; color: #fff; }
+        .btn-secondary:hover { background-color: #115e59; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+        .stat-card { background: #fff; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+        .stat-card h3 { font-size: 0.95rem; color: #64748b; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-card .value { font-size: 2rem; font-weight: bold; color: #0f172a; }
+        footer { text-align: center; padding: 1.5rem; color: #64748b; font-size: 0.9rem; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Student ERP Portal</div>
+        <ul>
+            <li><a href="index.html" class="active">Dashboard</a></li>
+            <li><a href="attendance.html">Attendance</a></li>
+            <li><a href="result.html">Marks & Result</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Attendance & Result Management System</h1>
+            <p>Manage daily student attendance, record subject marks, and calculate overall results in one place.</p>
+            <div class="btn-group">
+                <a href="attendance.html" class="btn btn-primary">Mark Attendance</a>
+                <a href="result.html" class="btn btn-secondary">Enter Marks / View Results</a>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <div class="value" id="total-students">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Attendance Entries</h3>
+                <div class="value" id="total-attendance">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Result Records</h3>
+                <div class="value" id="total-results">0</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Student Attendance & Result System
+    </footer>
+
+    <script>
+        const attendanceData = JSON.parse(localStorage.getItem('attendanceRecords')) || [];
+        const resultData = JSON.parse(localStorage.getItem('resultRecords')) || [];
+
+        // Count unique students across both records
+        const studentSet = new Set([
+            ...attendanceData.map(r => r.roll),
+            ...resultData.map(r => r.roll)
+        ]);
+
+        document.getElementById('total-students').textContent = studentSet.size;
+        document.getElementById('total-attendance').textContent = attendanceData.length;
+        document.getElementById('total-results').textContent = resultData.length;
+    </script>
+</body>
+</html>
