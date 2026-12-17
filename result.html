@@ -51,7 +51,7 @@
                 <div class="form-grid">
                     <div>
                         <label for="roll">Roll No</label>
-                        <input type="text" id="roll" placeholder="e.g., 101" required>
+                        <input type="text" id="roll" placeholder="e.g., 106" required>
                     </div>
                     <div>
                         <label for="name">Student Name</label>
@@ -97,7 +97,19 @@
     </div>
 
     <script>
-        let results = JSON.parse(localStorage.getItem('resultRecords')) || [];
+        const defaultResults = [
+            { roll: '101', name: 'Aarav Patil', total: 268, percentage: '89.33', grade: 'A', status: 'Pass' },
+            { roll: '102', name: 'Sneha Deshmukh', total: 282, percentage: '94.00', grade: 'A+', status: 'Pass' },
+            { roll: '103', name: 'Rohan Kulkarni', total: 142, percentage: '47.33', grade: 'D', status: 'Fail' },
+            { roll: '104', name: 'Priya Joshi', total: 235, percentage: '78.33', grade: 'B', status: 'Pass' },
+            { roll: '105', name: 'Aditya Shinde', total: 204, percentage: '68.00', grade: 'C', status: 'Pass' }
+        ];
+
+        let results = JSON.parse(localStorage.getItem('resultRecords'));
+        if (!results || results.length === 0) {
+            results = defaultResults;
+            localStorage.setItem('resultRecords', JSON.stringify(results));
+        }
 
         function getGrade(percentage) {
             if (percentage >= 90) return 'A+';
