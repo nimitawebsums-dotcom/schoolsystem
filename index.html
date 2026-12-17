@@ -1,4 +1,131 @@
-<!DOCTYPE html>
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Attendance & Result System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand">
+      <i class="fas fa-chalkboard-user"></i>
+      EduTrack
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="active"><i class="fas fa-gauge"></i> Dashboard</a>
+      <a href="attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a>
+      <a href="result.html"><i class="fas fa-file-alt"></i> Result</a>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1><i class="fas fa-gauge"></i> Dashboard</h1>
+    <div class="date-badge">
+      <i class="fas fa-calendar-alt" style="color:#3b82f6;"></i>
+      <span id="currentDate"></span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-users"></i></div>
+      <div class="stat-info"><h3>48</h3><p>Total Students</p></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+      <div class="stat-info"><h3>92%</h3><p>Avg. Attendance</p></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+      <div class="stat-info"><h3>8.2</h3><p>Avg. CGPA</p></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+      <div class="stat-info"><h3>12</h3><p>Top Grades</p></div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN -->
+  <div class="two-column">
+
+    <!-- Attendance Preview -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2><i class="fas fa-calendar-check"></i> Attendance Preview</h2>
+        <a href="attendance.html" class="btn btn-outline btn-sm">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="student-list">
+        <div class="student-row">
+          <div class="student-info">
+            <div class="avatar">AM</div>
+            <div class="student-details"><h4>Arjun Mehta</h4><span>Roll #CS101</span></div>
+          </div>
+          <div class="attendance-badge"><i class="fas fa-check-circle"></i> 96%</div>
+        </div>
+        <div class="student-row">
+          <div class="student-info">
+            <div class="avatar">SR</div>
+            <div class="student-details"><h4>Sara Roy</h4><span>Roll #CS102</span></div>
+          </div>
+          <div class="attendance-badge"><i class="fas fa-check-circle"></i> 88%</div>
+        </div>
+        <div class="student-row">
+          <div class="student-info">
+            <div class="avatar">VK</div>
+            <div class="student-details"><h4>Vikram K.</h4><span>Roll #CS103</span></div>
+          </div>
+          <div class="attendance-badge low"><i class="fas fa-exclamation-circle"></i> 72%</div>
+        </div>
+        <div class="student-row">
+          <div class="student-info">
+            <div class="avatar">NP</div>
+            <div class="student-details"><h4>Neha Patel</h4><span>Roll #CS104</span></div>
+          </div>
+          <div class="attendance-badge"><i class="fas fa-check-circle"></i> 94%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Preview -->
+    <div class="panel">
+      <div class="panel-header">
+        <h2><i class="fas fa-file-alt"></i> Result Preview</h2>
+        <a href="result.html" class="btn btn-outline btn-sm">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="table-wrapper">
+        <table class="result-table">
+          <thead>
+            <tr><th>Student</th><th>Marks</th><th>Grade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Arjun Mehta</td><td>92</td><td><span class="grade a-plus">A+</span></td></tr>
+            <tr><td>Sara Roy</td><td>85</td><td><span class="grade a">A</span></td></tr>
+            <tr><td>Vikram K.</td><td>68</td><td><span class="grade c">C</span></td></tr>
+            <tr><td>Neha Patel</td><td>78</td><td><span class="grade b-plus">B+</span></td></tr>
+            <tr><td>Rohan Joshi</td><td>88</td><td><span class="grade a">A</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  document.getElementById('currentDate').innerText =
+    new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+</script>
+</body>
+</html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
