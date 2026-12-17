@@ -1,191 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marks & Result Management</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f6f9; color: #333; line-height: 1.6; }
-        nav { background-color: #1e293b; color: #fff; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
-        nav .logo { font-size: 1.25rem; font-weight: bold; }
-        nav ul { list-style: none; display: flex; gap: 1.5rem; }
-        nav ul li a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: color 0.2s; }
-        nav ul li a:hover, nav ul li a.active { color: #ffffff; }
-        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
-        .card { background: #fff; padding: 1.8rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 2rem; }
-        h2 { margin-bottom: 1rem; color: #0f172a; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #475569; }
-        input { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
-        button { padding: 0.65rem 1.2rem; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.95rem; }
-        .btn-save { background-color: #0f766e; color: #fff; }
-        .btn-save:hover { background-color: #115e59; }
-        .btn-clear { background-color: #dc2626; color: #fff; font-size: 0.85rem; padding: 0.45rem 0.9rem; }
-        .btn-clear:hover { background-color: #b91c1c; }
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
-        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
-        th { background-color: #f8fafc; color: #334155; font-size: 0.85rem; }
-        .grade { font-weight: bold; }
-        .pass { color: #166534; }
-        .fail { color: #991b1b; }
-        .delete-btn { background: none; color: #dc2626; padding: 0.2rem 0.5rem; font-size: 0.85rem; }
-        .delete-btn:hover { text-decoration: underline; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result | Attendance & Result System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
+<div class="container">
 
-    <nav>
-        <div class="logo">Student ERP Portal</div>
-        <ul>
-            <li><a href="index.html">Dashboard</a></li>
-            <li><a href="attendance.html">Attendance</a></li>
-            <li><a href="result.html" class="active">Marks & Result</a></li>
-        </ul>
-    </nav>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="brand"><i class="fas fa-chalkboard-user"></i> EduTrack</div>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-gauge"></i> Dashboard</a>
+      <a href="attendance.html"><i class="fas fa-calendar-check"></i> Attendance</a>
+      <a href="result.html" class="active"><i class="fas fa-file-alt"></i> Result</a>
+    </div>
+  </nav>
 
-    <div class="container">
-        <div class="card">
-            <h2>Enter Student Marks (Out of 100)</h2>
-            <form id="resultForm">
-                <div class="form-grid">
-                    <div>
-                        <label for="roll">Roll No</label>
-                        <input type="text" id="roll" placeholder="e.g., 106" required>
-                    </div>
-                    <div>
-                        <label for="name">Student Name</label>
-                        <input type="text" id="name" placeholder="Full Name" required>
-                    </div>
-                    <div>
-                        <label for="sub1">Subject 1</label>
-                        <input type="number" id="sub1" min="0" max="100" placeholder="0-100" required>
-                    </div>
-                    <div>
-                        <label for="sub2">Subject 2</label>
-                        <input type="number" id="sub2" min="0" max="100" placeholder="0-100" required>
-                    </div>
-                    <div>
-                        <label for="sub3">Subject 3</label>
-                        <input type="number" id="sub3" min="0" max="100" placeholder="0-100" required>
-                    </div>
-                </div>
-                <button type="submit" class="btn-save">Calculate & Save Result</button>
-            </form>
-        </div>
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1><i class="fas fa-file-alt"></i> Result</h1>
+    <div class="date-badge">
+      <i class="fas fa-calendar-alt" style="color:#3b82f6;"></i>
+      <span>Semester 4 · 2025</span>
+    </div>
+  </div>
 
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h2>Result Sheet</h2>
-                <button class="btn-clear" onclick="clearAllResults()">Clear All</button>
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Roll No</th>
-                        <th>Student Name</th>
-                        <th>Total (/300)</th>
-                        <th>Percentage</th>
-                        <th>Grade</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="resultTableBody"></tbody>
-            </table>
-        </div>
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-users"></i></div>
+      <div class="stat-info"><h3>48</h3><p>Total Students</p></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="stat-info"><h3>44</h3><p>Passed</p></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+      <div class="stat-info"><h3>4</h3><p>Failed</p></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-star"></i></div>
+      <div class="stat-info"><h3>8.2</h3><p>Avg. CGPA</p></div>
+    </div>
+  </div>
+
+  <!-- RESULT PANEL -->
+  <div class="panel">
+    <div class="panel-header">
+      <h2><i class="fas fa-table-list"></i> Semester Results</h2>
+      <span class="badge">Published</span>
     </div>
 
-    <script>
-        const defaultResults = [
-            { roll: '101', name: 'Aarav Patil', total: 268, percentage: '89.33', grade: 'A', status: 'Pass' },
-            { roll: '102', name: 'Sneha Deshmukh', total: 282, percentage: '94.00', grade: 'A+', status: 'Pass' },
-            { roll: '103', name: 'Rohan Kulkarni', total: 142, percentage: '47.33', grade: 'D', status: 'Fail' },
-            { roll: '104', name: 'Priya Joshi', total: 235, percentage: '78.33', grade: 'B', status: 'Pass' },
-            { roll: '105', name: 'Aditya Shinde', total: 204, percentage: '68.00', grade: 'C', status: 'Pass' }
-        ];
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="🔍 Search student...">
+      <select id="filterSelect">
+        <option value="all">All Grades</option>
+        <option value="A">A Grade</option>
+        <option value="B">B Grade</option>
+        <option value="C">C Grade</option>
+        <option value="F">Failed</option>
+      </select>
+    </div>
 
-        let results = JSON.parse(localStorage.getItem('resultRecords'));
-        if (!results || results.length === 0) {
-            results = defaultResults;
-            localStorage.setItem('resultRecords', JSON.stringify(results));
-        }
+    <!-- TABLE -->
+    <div class="table-wrapper">
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student</th>
+            <th>Roll</th>
+            <th>Subject 1</th>
+            <th>Subject 2</th>
+            <th>Subject 3</th>
+            <th>Total</th>
+            <th>%</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody id="resultBody">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+    </div>
 
-        function getGrade(percentage) {
-            if (percentage >= 90) return 'A+';
-            if (percentage >= 80) return 'A';
-            if (percentage >= 70) return 'B';
-            if (percentage >= 60) return 'C';
-            if (percentage >= 40) return 'D';
-            return 'F';
-        }
+    <div class="footer-note">
+      <i class="fas fa-check-circle"></i> Results published on 15 Feb 2025
+    </div>
+  </div>
 
-        function renderResults() {
-            const tbody = document.getElementById('resultTableBody');
-            tbody.innerHTML = '';
+</div>
 
-            if (results.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b;">No result records found.</td></tr>';
-                return;
-            }
+<script src="script.js"></script>
+<script>
+  const resultData = [
+    { name: 'Arjun Mehta', roll: 'CS101', s1: 95, s2: 92, s3: 90 },
+    { name: 'Sara Roy', roll: 'CS102', s1: 88, s2: 85, s3: 82 },
+    { name: 'Vikram K.', roll: 'CS103', s1: 70, s2: 68, s3: 66 },
+    { name: 'Neha Patel', roll: 'CS104', s1: 80, s2: 78, s3: 76 },
+    { name: 'Rohan Joshi', roll: 'CS105', s1: 90, s2: 88, s3: 86 },
+    { name: 'Priya Singh', roll: 'CS106', s1: 84, s2: 82, s3: 80 },
+    { name: 'Aditya Verma', roll: 'CS107', s1: 60, s2: 58, s3: 55 },
+    { name: 'Meera Iyer', roll: 'CS108', s1: 98, s2: 96, s3: 94 },
+    { name: 'Karan Malhotra', roll: 'CS109', s1: 78, s2: 75, s3: 72 },
+    { name: 'Ananya Das', roll: 'CS110', s1: 86, s2: 84, s3: 82 },
+  ];
 
-            results.forEach((rec, index) => {
-                const statusClass = rec.status === 'Pass' ? 'pass' : 'fail';
-                const row = `
-                    <tr>
-                        <td>${rec.roll}</td>
-                        <td>${rec.name}</td>
-                        <td>${rec.total}</td>
-                        <td>${rec.percentage}%</td>
-                        <td class="grade">${rec.grade}</td>
-                        <td class="grade ${statusClass}">${rec.status}</td>
-                        <td><button class="delete-btn" onclick="deleteResult(${index})">Delete</button></td>
-                    </tr>
-                `;
-                tbody.innerHTML += row;
-            });
-        }
+  function getGrade(percent) {
+    if (percent >= 90) return 'A+';
+    if (percent >= 80) return 'A';
+    if (percent >= 70) return 'B+';
+    if (percent >= 60) return 'B';
+    if (percent >= 50) return 'C';
+    return 'F';
+  }
 
-        document.getElementById('resultForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const sub1 = Number(document.getElementById('sub1').value);
-            const sub2 = Number(document.getElementById('sub2').value);
-            const sub3 = Number(document.getElementById('sub3').value);
-            const total = sub1 + sub2 + sub3;
-            const percentage = (total / 3).toFixed(2);
-            const grade = getGrade(percentage);
-            const status = (sub1 >= 35 && sub2 >= 35 && sub3 >= 35) ? 'Pass' : 'Fail';
+  function gradeClass(grade) {
+    if (grade === 'A+' || grade === 'A') return 'a';
+    if (grade === 'B+' || grade === 'B') return 'b';
+    if (grade === 'C') return 'c';
+    return 'f';
+  }
 
-            const newResult = {
-                roll: document.getElementById('roll').value.trim(),
-                name: document.getElementById('name').value.trim(),
-                total,
-                percentage,
-                grade,
-                status
-            };
+  function renderResults(list) {
+    const tbody = document.getElementById('resultBody');
+    tbody.innerHTML = '';
+    list.forEach((s, i) => {
+      const total = s.s1 + s.s2 + s.s3;
+      const percent = Math.round(total / 3);
+      const grade = getGrade(percent);
 
-            results.unshift(newResult);
-            localStorage.setItem('resultRecords', JSON.stringify(results));
-            this.reset();
-            renderResults();
-        });
+      tbody.innerHTML += `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.roll}</td>
+          <td>${s.s1}</td>
+          <td>${s.s2}</td>
+          <td>${s.s3}</td>
+          <td><strong>${total}</strong></td>
+          <td>${percent}%</td>
+          <td><span class="grade ${gradeClass(grade)}">${grade}</span></td>
+        </tr>
+      `;
+    });
+  }
 
-        function deleteResult(index) {
-            results.splice(index, 1);
-            localStorage.setItem('resultRecords', JSON.stringify(results));
-            renderResults();
-        }
+  function filteredResults() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const filter = document.getElementById('filterSelect').value;
+    return resultData.filter(s => {
+      const matchSearch = s.name.toLowerCase().includes(search) || s.roll.toLowerCase().includes(search);
+      const percent = Math.round((s.s1 + s.s2 + s.s3) / 3);
+      const grade = getGrade(percent);
+      let matchFilter = true;
+      if (filter === 'A') matchFilter = grade === 'A+' || grade === 'A';
+      if (filter === 'B') matchFilter = grade === 'B+' || grade === 'B';
+      if (filter === 'C') matchFilter = grade === 'C';
+      if (filter === 'F') matchFilter = grade === 'F';
+      return matchSearch && matchFilter;
+    });
+  }
 
-        function clearAllResults() {
-            if (confirm('Are you sure you want to delete all result records?')) {
-                results = [];
-                localStorage.setItem('resultRecords', JSON.stringify(results));
-                renderResults();
-            }
-        }
+  document.getElementById('searchInput').addEventListener('input', () => renderResults(filteredResults()));
+  document.getElementById('filterSelect').addEventListener('change', () => renderResults(filteredResults()));
 
-        renderResults();
-    </script>
+  renderResults(resultData);
+</script>
 </body>
 </html>
