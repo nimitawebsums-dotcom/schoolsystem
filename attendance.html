@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Attendance | Attendance & Result System</title>
+  <title>Attendance | EduTrack</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 <div class="container">
 
-  <!-- NAVBAR -->
   <nav class="navbar">
-    <div class="brand"><i class="fas fa-chalkboard-user"></i> EduTrack</div>
+    <div class="brand"><i class="fas fa-graduation-cap"></i> EduTrack</div>
     <div class="nav-links">
       <a href="index.html"><i class="fas fa-gauge"></i> Dashboard</a>
       <a href="attendance.html" class="active"><i class="fas fa-calendar-check"></i> Attendance</a>
@@ -20,90 +19,85 @@
     </div>
   </nav>
 
-  <!-- HEADER -->
   <div class="page-header">
     <h1><i class="fas fa-calendar-check"></i> Attendance</h1>
     <div class="date-badge">
-      <i class="fas fa-calendar-alt" style="color:#3b82f6;"></i>
+      <i class="fas fa-calendar-alt" style="color:#2563eb;"></i>
       <span id="currentDate"></span>
     </div>
   </div>
 
-  <!-- STATS -->
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-icon"><i class="fas fa-users"></i></div>
-      <div class="stat-info"><h3>48</h3><p>Total Students</p></div>
+      <div class="stat-info"><h3>10</h3><p>Total Students</p></div>
     </div>
     <div class="stat-card">
       <div class="stat-icon"><i class="fas fa-user-check"></i></div>
-      <div class="stat-info"><h3>42</h3><p>Present Today</p></div>
+      <div class="stat-info"><h3 id="presentCount">0</h3><p>Present Today</p></div>
     </div>
     <div class="stat-card">
       <div class="stat-icon"><i class="fas fa-user-xmark"></i></div>
-      <div class="stat-info"><h3>6</h3><p>Absent Today</p></div>
+      <div class="stat-info"><h3 id="absentCount">0</h3><p>Absent Today</p></div>
     </div>
     <div class="stat-card">
       <div class="stat-icon"><i class="fas fa-percent"></i></div>
-      <div class="stat-info"><h3>92%</h3><p>Avg. Attendance</p></div>
+      <div class="stat-info"><h3 id="avgPercent">0%</h3><p>Avg. Attendance</p></div>
     </div>
   </div>
 
-  <!-- ATTENDANCE PANEL -->
   <div class="panel">
     <div class="panel-header">
       <h2><i class="fas fa-list-check"></i> Student Attendance</h2>
-      <span class="badge">Today · <span id="todayLabel"></span></span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-light btn-sm" onclick="markAllPresent()">
+          <i class="fas fa-check-double"></i> Mark All Present
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="downloadAttendanceCSV()">
+          <i class="fas fa-download"></i> Download CSV
+        </button>
+      </div>
     </div>
 
-    <!-- FILTER BAR -->
     <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="🔍 Search student...">
+      <input type="text" id="searchInput" placeholder="Search student...">
       <select id="filterSelect">
         <option value="all">All Students</option>
-        <option value="good">Good (≥85%)</option>
-        <option value="medium">Medium (75–84%)</option>
-        <option value="low">Low (&lt;75%)</option>
+        <option value="good">Good (85% and above)</option>
+        <option value="medium">Medium (75% - 84%)</option>
+        <option value="low">Low (below 75%)</option>
       </select>
-      <button class="btn btn-success btn-sm" onclick="markAllPresent()">
-        <i class="fas fa-check"></i> Mark All Present
-      </button>
     </div>
 
-    <!-- STUDENT LIST -->
-    <div class="student-list" id="attendanceList">
-      <!-- Filled by JS -->
-    </div>
+    <div class="student-list" id="attendanceList"></div>
 
     <div class="footer-note">
-      <i class="fas fa-rotate-right"></i> <span id="updateTime"></span>
+      <i class="fas fa-clock"></i> <span id="updateTime"></span>
     </div>
   </div>
 
 </div>
 
-<script src="script.js"></script>
 <script>
-  // Attendance data
-  const attendanceData = [
-    { name: 'Arjun Mehta', roll: 'CS101', percent: 96, present: true },
-    { name: 'Sara Roy', roll: 'CS102', percent: 88, present: true },
-    { name: 'Vikram K.', roll: 'CS103', percent: 72, present: false },
-    { name: 'Neha Patel', roll: 'CS104', percent: 94, present: true },
-    { name: 'Rohan Joshi', roll: 'CS105', percent: 90, present: true },
-    { name: 'Priya Singh', roll: 'CS106', percent: 84, present: true },
-    { name: 'Aditya Verma', roll: 'CS107', percent: 68, present: false },
-    { name: 'Meera Iyer', roll: 'CS108', percent: 98, present: true },
-    { name: 'Karan Malhotra', roll: 'CS109', percent: 79, present: true },
-    { name: 'Ananya Das', roll: 'CS110', percent: 86, present: true },
+  let attendanceData = [
+    { name: 'Arjun Mehta',    roll: 'CS101', percent: 96, present: true  },
+    { name: 'Sara Roy',       roll: 'CS102', percent: 88, present: true  },
+    { name: 'Vikram K.',      roll: 'CS103', percent: 72, present: false },
+    { name: 'Neha Patel',     roll: 'CS104', percent: 94, present: true  },
+    { name: 'Rohan Joshi',    roll: 'CS105', percent: 90, present: true  },
+    { name: 'Priya Singh',    roll: 'CS106', percent: 84, present: true  },
+    { name: 'Aditya Verma',   roll: 'CS107', percent: 68, present: false },
+    { name: 'Meera Iyer',     roll: 'CS108', percent: 98, present: true  },
+    { name: 'Karan Malhotra', roll: 'CS109', percent: 79, present: true  },
+    { name: 'Ananya Das',     roll: 'CS110', percent: 86, present: true  }
   ];
 
   function renderAttendance(list) {
     const container = document.getElementById('attendanceList');
     container.innerHTML = '';
+
     list.forEach(s => {
       const badgeClass = s.percent >= 85 ? '' : (s.percent >= 75 ? 'medium' : 'low');
-      const iconClass = s.percent >= 85 ? 'fa-check-circle' : (s.percent >= 75 ? 'fa-clock' : 'fa-exclamation-circle');
       const initials = s.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
 
       container.innerHTML += `
@@ -115,11 +109,9 @@
               <span>Roll #${s.roll}</span>
             </div>
           </div>
-          <div style="display:flex; gap:10px; align-items:center;">
-            <div class="attendance-badge ${badgeClass}">
-              <i class="fas ${iconClass}"></i> ${s.percent}%
-            </div>
-            <button class="btn btn-sm ${s.present ? 'btn-success' : 'btn-danger'}"
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div class="attendance-badge ${badgeClass}">${s.percent}%</div>
+            <button class="btn btn-sm ${s.present ? 'btn-primary' : 'btn-outline'}"
               onclick="toggleAttendance('${s.roll}')">
               <i class="fas ${s.present ? 'fa-check' : 'fa-xmark'}"></i>
               ${s.present ? 'Present' : 'Absent'}
@@ -128,6 +120,8 @@
         </div>
       `;
     });
+
+    updateStats();
   }
 
   function toggleAttendance(roll) {
@@ -143,6 +137,15 @@
     renderAttendance(filteredData());
   }
 
+  function updateStats() {
+    const present = attendanceData.filter(s => s.present).length;
+    const absent  = attendanceData.length - present;
+    const avg     = Math.round(attendanceData.reduce((a, b) => a + b.percent, 0) / attendanceData.length);
+    document.getElementById('presentCount').innerText = present;
+    document.getElementById('absentCount').innerText  = absent;
+    document.getElementById('avgPercent').innerText   = avg + '%';
+  }
+
   function filteredData() {
     const search = document.getElementById('searchInput').value.toLowerCase();
     const filter = document.getElementById('filterSelect').value;
@@ -156,15 +159,35 @@
     });
   }
 
-  // Events
+  // ---- CSV DOWNLOAD ----
+  function downloadAttendanceCSV() {
+    const rows = [
+      ['Roll', 'Name', 'Attendance %', 'Status Today']
+    ];
+    attendanceData.forEach(s => {
+      rows.push([s.roll, s.name, s.percent + '%', s.present ? 'Present' : 'Absent']);
+    });
+
+    const csvContent = rows
+      .map(r => r.map(field => `"${String(field).replace(/"/g, '""')}"`).join(','))
+      .join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href     = url;
+    a.download = 'attendance_' + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   document.getElementById('searchInput').addEventListener('input', () => renderAttendance(filteredData()));
   document.getElementById('filterSelect').addEventListener('change', () => renderAttendance(filteredData()));
 
-  // Init
   document.getElementById('currentDate').innerText =
     new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
-  document.getElementById('todayLabel').innerText =
-    new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short' });
   document.getElementById('updateTime').innerText =
     'Updated at ' + new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
 
